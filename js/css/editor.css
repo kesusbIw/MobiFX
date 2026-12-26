@@ -1,35 +1,302 @@
- 
-/* =================================
-   MOBIFX - BARRA PROFESIONAL
-================================= */
 
-.editor-toolbar {
-  width: 90px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: #49356f transparent;
+/* ======================================
+   MOBIFX - EDITOR PROFESIONAL
+====================================== */
+
+.editor {
+  display: none;
+  min-height: 100vh;
+  height: 100dvh;
+  background: #090914;
+  color: #f7f5ff;
+  overflow: hidden;
 }
 
-.tool-item {
-  width: 82px;
-  min-height: 70px;
-  padding: 8px 3px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  border: 1px solid transparent;
+.editor.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* CABECERA */
+
+.editor-header {
+  height: 58px;
+  min-height: 58px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #29283e;
+  background: #10101d;
+}
+
+.editor-header h2 {
+  font-size: 18px;
+}
+
+.editor-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.editor-button {
+  border: 1px solid #39344f;
+  background: #19192b;
+  color: white;
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.editor-button.primary {
+  border: none;
+  background: linear-gradient(135deg, #a16bff, #713cff);
+}
+
+/* ÁREA PRINCIPAL */
+
+.editor-workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* VISTA PREVIA */
+
+.preview-area {
+  flex: 1;
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background:
+    radial-gradient(circle at center, #201735, #0b0b15 70%);
+}
+
+.preview-container {
+  width: min(100%, 650px);
+  height: 100%;
+  min-height: 150px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #343047;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #050509;
+}
+
+.preview-container video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.preview-placeholder {
+  text-align: center;
+  color: #77738e;
+}
+
+.preview-placeholder svg {
+  width: 52px;
+  height: 52px;
+  display: block;
+  margin: 0 auto 12px;
+  fill: none;
+  stroke: #a987ff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.preview-placeholder p {
+  font-size: 12px;
+}
+
+/* CONTROLES */
+
+.preview-controls {
+  height: 46px;
+  min-height: 46px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  background: #11111e;
+  border-top: 1px solid #29283e;
+  border-bottom: 1px solid #29283e;
+}
+
+.preview-controls button {
+  width: 34px;
+  height: 34px;
+  border: none;
+  color: white;
   background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#play-video {
+  color: #b99aff;
+  font-size: 23px;
+}
+
+/* TIMELINE */
+
+.timeline {
+  height: 235px;
+  min-height: 180px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #11111e;
+}
+
+.timeline-header {
+  height: 42px;
+  min-height: 42px;
+  padding: 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #29283e;
+}
+
+.timeline-header h3 {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.timeline-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.timeline-actions button {
+  background: #222136;
+  border: 1px solid #39344f;
+  color: #ddd6f7;
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.timeline-body {
+  flex: 1;
+  overflow: auto;
+  padding: 10px;
+}
+
+.timeline-ruler {
+  height: 24px;
+  min-width: 650px;
+  display: flex;
+  justify-content: space-between;
+  color: #77738e;
+  font-size: 10px;
+  border-bottom: 1px solid #343047;
+}
+
+.timeline-track {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 650px;
+  height: 48px;
+  border-bottom: 1px solid #29283e;
+}
+
+.track-label {
+  width: 65px;
+  flex-shrink: 0;
   color: #aaa6c0;
+  font-size: 10px;
+}
+
+.track-content {
+  flex: 1;
+  min-height: 30px;
+  border: 1px dashed #39344f;
+  border-radius: 6px;
+  background: #171727;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+}
+
+.track-clip {
+  min-width: 100px;
+  max-width: 260px;
+  height: 25px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #7542ce, #a16bff);
+  color: white;
+  font-size: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.track-clip.audio {
+  background: linear-gradient(90deg, #176b70, #27a9a0);
+}
+
+.track-clip.text {
+  background: linear-gradient(90deg, #a65c29, #d99545);
+}
+
+/* BARRA INFERIOR DESLIZABLE */
+
+.bottom-tools {
+  height: 82px;
+  min-height: 82px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  background: #10101d;
+  border-top: 1px solid #343047;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.bottom-tools::-webkit-scrollbar {
+  display: none;
+}
+
+.bottom-tool {
+  width: 70px;
+  min-width: 70px;
+  height: 64px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #9693aa;
   cursor: pointer;
-  transition: background .2s, color .2s, border-color .2s;
+  scroll-snap-align: start;
+  transition: .2s;
 }
 
-.tool-item svg {
+.bottom-tool svg {
   width: 23px;
   height: 23px;
   fill: none;
@@ -37,23 +304,22 @@
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
-  flex-shrink: 0;
 }
 
-.tool-item span {
+.bottom-tool span {
   font-size: 10px;
-  line-height: 1.2;
-  text-align: center;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
-.tool-item:hover,
-.tool-item.selected {
+.bottom-tool.selected,
+.bottom-tool:hover {
+  color: #c3a7ff;
   background: #9865ff20;
-  color: #b99aff;
   border-color: #9865ff66;
 }
 
-/* ICONO DE PROYECTOS Y VISTA PREVIA */
+/* INICIO: ICONO SIN EMOJI */
 
 .empty-icon {
   width: 48px;
@@ -62,8 +328,7 @@
   color: #a987ff;
 }
 
-.empty-icon svg,
-.preview-placeholder svg {
+.empty-icon svg {
   width: 100%;
   height: 100%;
   fill: none;
@@ -73,35 +338,46 @@
   stroke-linejoin: round;
 }
 
-.preview-placeholder svg {
-  width: 55px;
-  height: 55px;
-  display: block;
-  margin: 0 auto 12px;
-  color: #a987ff;
-}
-
-/* AJUSTES PARA MÓVILES */
+/* PANTALLAS PEQUEÑAS */
 
 @media (max-width: 700px) {
-  .editor-toolbar {
-    width: 65px;
-    padding: 12px 3px;
-    gap: 8px;
+  .editor-header {
+    height: 52px;
+    min-height: 52px;
+    padding: 0 10px;
   }
 
-  .tool-item {
-    width: 59px;
-    min-height: 65px;
-    padding: 6px 2px;
+  .editor-header h2 {
+    font-size: 16px;
   }
 
-  .tool-item svg {
-    width: 21px;
-    height: 21px;
+  .editor-button {
+    padding: 8px 10px;
+    font-size: 11px;
   }
 
-  .tool-item span {
+  .timeline {
+    height: 205px;
+  }
+
+  .bottom-tools {
+    height: 76px;
+    min-height: 76px;
+    padding: 6px 7px;
+  }
+
+  .bottom-tool {
+    width: 66px;
+    min-width: 66px;
+    height: 62px;
+  }
+
+  .bottom-tool svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .bottom-tool span {
     font-size: 9px;
   }
 }
