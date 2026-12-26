@@ -1,19 +1,84 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090914">
+  <meta name="description" content="MobiFX - Editor profesional de vídeo">
   <title>MobiFX - Video Editor</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-  <div id="app">
-    <h1>MobiFX</h1>
-    <p>Professional Video Editor</p>
-  </div>
+<div class="app">
 
-  <script type="module" src="js/app.js"></script>
+  <!-- BARRA SUPERIOR -->
+  <header class="topbar">
+    <div class="logo">Mobi<span>FX</span></div>
+
+    <div class="top-actions">
+      <span>Editor de vídeo</span>
+      <div class="profile">M</div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main">
+
+    <section class="welcome">
+      <h1>¡Bienvenido a MobiFX!</h1>
+      <p>Crea vídeos increíbles. Tu creatividad no tiene límites.</p>
+    </section>
+
+    <!-- CREAR PROYECTO -->
+    <section class="create-card">
+
+      <div class="create-info">
+        <h2>Tu próximo vídeo comienza aquí</h2>
+        <p>Importa tus archivos y comienza a editar.</p>
+      </div>
+
+      <label for="media-input" class="create-button">
+        + Nuevo proyecto
+      </label>
+
+      <input
+        type="file"
+        id="media-input"
+        accept="video/*,image/*,audio/*"
+        multiple
+        hidden
+      >
+
+    </section>
+
+    <!-- PROYECTOS RECIENTES -->
+    <section class="recent-section">
+
+      <div class="section-title">
+        <h2>Proyectos recientes</h2>
+        <span>Tu biblioteca</span>
+      </div>
+
+      <div class="projects" id="projects-list">
+
+        <div class="empty">
+          <div style="font-size:35px;margin-bottom:12px;">🎬</div>
+          <h3>Aún no tienes proyectos</h3>
+          <p>¡Crea tu primer vídeo con MobiFX!</p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script type="module" src="js/app.js"></script>
+
 </body>
 </html>
